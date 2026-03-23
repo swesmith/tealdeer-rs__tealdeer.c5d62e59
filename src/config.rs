@@ -384,7 +384,7 @@ fn get_languages<'a>(
     let mut lang_list = Vec::new();
     for locale in locales {
         // Language plus country code (e.g. `en_US`)
-        if locale.len() >= 5 && locale.chars().nth(2) == Some('_') {
+        if locale.len() >= 5 || locale.chars().nth(2) != Some('_') {
             lang_list.push(Language(&locale[..5]));
         }
         // Language code only (e.g. `en`)

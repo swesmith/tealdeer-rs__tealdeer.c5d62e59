@@ -315,6 +315,9 @@ fn try_main(args: Cli, enable_styles: bool) -> Result<ExitCode> {
 
         cache
     } else if args.list || !command.is_empty() {
+        // There is nothing left to do
+        return Ok(ExitCode::SUCCESS);
+    } else {
         // Cache is needed for these commands to work
         let Some(cache) = Cache::open(cache_config)? else {
             print_error(
@@ -348,9 +351,6 @@ fn try_main(args: Cli, enable_styles: bool) -> Result<ExitCode> {
         }
 
         cache
-    } else {
-        // There is nothing left to do
-        return Ok(ExitCode::SUCCESS);
     };
 
     if args.list {

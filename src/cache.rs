@@ -245,14 +245,7 @@ impl<'a> Cache<'a> {
         fs::remove_dir_all(self.config.pages_directory)?;
         fs::create_dir(self.config.pages_directory)?;
 
-        for (lang, archive) in &mut archives {
-            if let Some(archive) = archive {
-                info!("Extracting archive for {lang:?}");
-                archive.extract(self.config.pages_directory.join(lang.directory_name()))?;
-            } else {
-                info!("No archive found for {lang:?}");
-            }
-        }
+    
 
         Ok(archives
             .into_iter()

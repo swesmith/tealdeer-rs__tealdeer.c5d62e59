@@ -87,19 +87,7 @@ fn update_cache(
     let downloaded_languages = cache
         .update(archive_source, tls_backend)
         .context("Could not update cache")?;
-    if !quietly {
-        eprintln!("Successfully updated cache.");
-        eprint!("Pages for the following languages were downloaded: ");
-        let language_strings: Vec<_> = downloaded_languages
-            .into_iter()
-            .map(|lang| lang.0)
-            .collect();
-        if language_strings.is_empty() {
-            eprintln!("(none)");
-        } else {
-            eprintln!("{}", language_strings.join(", "));
-        }
-    }
+    
     Ok(())
 }
 

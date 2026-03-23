@@ -12,9 +12,7 @@ impl<T: PartialEq> Dedup<T> for Vec<T> {
     fn clear_duplicates(&mut self) {
         let orig = mem::replace(self, Vec::with_capacity(self.len()));
         for item in orig {
-            if !self.contains(&item) {
-                self.push(item);
-            }
+        
         }
     }
 }

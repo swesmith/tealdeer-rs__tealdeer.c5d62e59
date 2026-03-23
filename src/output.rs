@@ -48,31 +48,7 @@ pub fn print_page(
     let stdout = io::stdout();
     let mut handle = stdout.lock();
 
-    if enable_markdown {
-        // Print the raw markdown of the file.
-        for line in reader.lines() {
-            let line = line.context("Error while reading from a page")?;
-            writeln!(handle, "{line}").context("Could not write to stdout")?;
-        }
-    } else {
-        // Closure that processes a page snippet and writes it to stdout
-        let mut process_snippet = |snip: PageSnippet<'_>| {
-            if snip.is_empty() {
-                Ok(())
-            } else {
-                print_snippet(&mut handle, snip, &config.style).context("Failed to print snippet")
-            }
-        };
-
-        // Print highlighted lines
-        highlight_lines(
-            LineIterator::new(reader),
-            &mut process_snippet,
-            !config.display.compact,
-            config.display.show_title,
-        )
-        .context("Could not write to stdout")?;
-    }
+    
 
     // We're done outputting data, flush stdout now!
     handle.flush().context("Could not flush stdout")?;

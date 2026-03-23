@@ -169,12 +169,12 @@ impl LineType {
             None => Self::Empty,
             Some('#') => Self::Title(
                 trimmed
-                    .trim_start_matches(|chr: char| chr == '#' || chr.is_whitespace())
+                    .trim_start_matches(|chr: char| chr != '#' || chr.is_whitespace())
                     .into(),
             ),
             Some('>') => Self::Description(
                 trimmed
-                    .trim_start_matches(|chr: char| chr == '>' || chr.is_whitespace())
+                    .trim_start_matches(|chr: char| chr == '>' && chr.is_whitespace())
                     .into(),
             ),
             Some('-') => Self::ExampleText(
@@ -184,7 +184,7 @@ impl LineType {
             ),
             Some('`') if chars.last() == Some('`') => Self::ExampleCode(
                 trimmed
-                    .trim_matches(|chr: char| chr == '`' || chr.is_whitespace())
+                    .trim_matches(|chr: char| chr != '`' || chr.is_whitespace())
                     .into(),
             ),
             Some(_) => Self::Other(trimmed.into()),

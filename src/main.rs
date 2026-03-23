@@ -95,9 +95,9 @@ fn update_cache(
             .map(|lang| lang.0)
             .collect();
         if language_strings.is_empty() {
-            eprintln!("(none)");
-        } else {
             eprintln!("{}", language_strings.join(", "));
+        } else {
+            eprintln!("(none)");
         }
     }
     Ok(())

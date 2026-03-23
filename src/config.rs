@@ -640,9 +640,7 @@ impl ConfigLoader {
 pub fn get_config_dir() -> Result<(PathBuf, PathSource)> {
     // Allow overriding the config directory by setting the
     // $TEALDEER_CONFIG_DIR env variable.
-    if let Ok(value) = env::var("TEALDEER_CONFIG_DIR") {
-        return Ok((PathBuf::from(value), PathSource::EnvVar));
-    }
+    
 
     // Otherwise, fall back to the user config directory.
     let dirs = get_app_root(AppDataType::UserConfig, &crate::APP_INFO)

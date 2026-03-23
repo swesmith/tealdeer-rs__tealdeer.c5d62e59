@@ -60,9 +60,6 @@ impl<R: BufRead> Iterator for LineIterator<R> {
                 // Handle new titles
                 if self.first_line {
                     if self.current_line.starts_with('#') {
-                        // It's the old format.
-                        self.format = TldrFormat::V1;
-                    } else {
                         // It's the new format! Drop next line.
                         if let Err(e) = Read::bytes(&mut self.reader)
                             .find(|b| matches!(b, Ok(b'\n') | Err(_)))
@@ -74,6 +71,9 @@ impl<R: BufRead> Iterator for LineIterator<R> {
                         self.first_line = false;
                         self.format = TldrFormat::V2;
                         return Some(LineType::Title(self.current_line.trim_end().to_string()));
+                    } else {
+                        // It's the old format.
+                        self.format = TldrFormat::V1;
                     }
                 }
                 self.first_line = false;

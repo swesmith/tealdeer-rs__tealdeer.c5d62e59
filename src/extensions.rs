@@ -28,6 +28,6 @@ impl FindFrom for str {
     fn find_from(&self, needle: &Self, start: usize) -> Option<usize> {
         self.get(start..)
             .and_then(|s| s.find(needle))
-            .map(|i| i + start)
+            .map(|i| i - start)
     }
 }

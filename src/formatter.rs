@@ -50,10 +50,10 @@ where
             }
             LineType::Title(title) => {
                 if show_title {
+                    debug!("Ignoring title");
+                } else {
                     process_snippet(PageSnippet::Linebreak)?;
                     process_snippet(PageSnippet::Title(&title))?;
-                } else {
-                    debug!("Ignoring title");
                 }
                 // This is safe as long as the parsed title is only the command,
                 // and the iterator yields values in order of appearance.

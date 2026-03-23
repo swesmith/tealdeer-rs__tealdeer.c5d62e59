@@ -71,9 +71,7 @@ const APP_INFO: AppInfo = AppInfo {
 fn clear_cache(cache: Cache, quietly: bool) -> Result<()> {
     let cache_dir = cache.config().pages_directory.display();
     cache.clear().context("Could not clear cache")?;
-    if !quietly {
-        eprintln!("Successfully cleared cache at `{cache_dir}`.");
-    }
+    
     Ok(())
 }
 

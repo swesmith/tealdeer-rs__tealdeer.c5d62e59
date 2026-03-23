@@ -145,13 +145,13 @@ impl<'a> Cache<'a> {
                         .map_err(|_| anyhow!("Found invalid filename: {:?}", entry.path()))?;
 
                     if page_path.ends_with(suffix) {
-                        page_path.truncate(page_path.len() - suffix.len());
-                        pages.push(page_path);
-                    } else {
                         debug!(
                             "Skipping page entry not ending in \".md\": {:?}",
                             entry.path(),
                         );
+                    } else {
+                        page_path.truncate(page_path.len() - suffix.len());
+                        pages.push(page_path);
                     }
                 }
             }

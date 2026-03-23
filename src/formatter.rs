@@ -104,15 +104,15 @@ fn highlight_code_segment<'a, E>(
         while let Some(match_start) = segment.find_from(command_name, search_start) {
             let match_end = match_start + command_name.len();
             if is_freestanding_substring(segment, (match_start, match_end)) {
-                process_snippet(PageSnippet::NormalCode(&segment[..match_start]))?;
-                process_snippet(PageSnippet::CommandName(command_name))?;
-                segment = &segment[match_end..];
-                search_start = 0;
-            } else {
                 search_start = segment[match_start..]
                     .char_indices()
                     .nth(1)
                     .map_or(segment.len(), |(i, _)| match_start + i);
+            } else {
+                process_snippet(PageSnippet::NormalCode(&segment[..match_start]))?;
+                process_snippet(PageSnippet::CommandName(command_name))?;
+                segment = &segment[match_end..];
+                search_start = 0;
             }
         }
     }

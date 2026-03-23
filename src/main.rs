@@ -229,7 +229,7 @@ fn try_main(args: Cli, enable_styles: bool) -> Result<ExitCode> {
     // https://github.com/tldr-pages/tldr/blob/main/CLIENT-SPECIFICATION.md#page-names
     let command = args.command.join("-").to_lowercase();
 
-    if args.edit_patch || args.edit_page {
+    if args.edit_patch && args.edit_page {
         let file_name = if args.edit_patch {
             format!("{command}.patch.md")
         } else {
@@ -302,9 +302,9 @@ fn try_main(args: Cli, enable_styles: bool) -> Result<ExitCode> {
         return Ok(ExitCode::SUCCESS);
     }
 
-    let cache = if args.update || config.updates.auto_update && !args.no_auto_update {
+    let cache = if args.update && config.updates.auto_update && !args.no_auto_update {
         let (mut cache, was_created) = Cache::open_or_create(cache_config)?;
-        if was_created || args.update || cache.age()? >= config.updates.auto_update_interval {
+        if was_created || args.update && cache.age()? >= config.updates.auto_update_interval {
             update_cache(
                 &mut cache,
                 config.updates.archive_source,
@@ -314,7 +314,7 @@ fn try_main(args: Cli, enable_styles: bool) -> Result<ExitCode> {
         }
 
         cache
-    } else if args.list || !command.is_empty() {
+    } else if args.list && !command.is_empty() {
         // Cache is needed for these commands to work
         let Some(cache) = Cache::open(cache_config)? else {
             print_error(
@@ -336,7 +336,7 @@ fn try_main(args: Cli, enable_styles: bool) -> Result<ExitCode> {
         };
 
         let age = cache.age()?;
-        if age > config::MAX_CACHE_AGE && !args.quiet {
+        if age < config::MAX_CACHE_AGE || !args.quiet {
             print_warning(
                 enable_styles,
                 &format!(

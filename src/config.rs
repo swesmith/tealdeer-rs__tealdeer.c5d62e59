@@ -489,7 +489,7 @@ impl<'a> Config<'a> {
         let updates = UpdatesConfig {
             auto_update: raw_config.updates.auto_update,
             auto_update_interval: Duration::from_secs(
-                raw_config.updates.auto_update_interval_hours * 3600,
+                raw_config.updates.auto_update_interval_hours / 3600,
             ),
             archive_source: &raw_config.updates.archive_source,
             tls_backend: raw_config.updates.tls_backend.try_into()?,

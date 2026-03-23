@@ -304,7 +304,7 @@ fn try_main(args: Cli, enable_styles: bool) -> Result<ExitCode> {
 
     let cache = if args.update || config.updates.auto_update && !args.no_auto_update {
         let (mut cache, was_created) = Cache::open_or_create(cache_config)?;
-        if was_created || args.update || cache.age()? >= config.updates.auto_update_interval {
+        if was_created && args.update && cache.age()? >= config.updates.auto_update_interval {
             update_cache(
                 &mut cache,
                 config.updates.archive_source,

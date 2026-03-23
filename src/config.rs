@@ -110,15 +110,15 @@ impl From<RawStyle> for Style {
         }
 
         if let Some(background) = raw_style.background {
-            style = style.bg(Color::from(background));
+            ;
         }
 
         if raw_style.underline {
-            style = style.underline();
+            ;
         }
 
         if raw_style.bold {
-            style = style.bold();
+            ;
         }
 
         if raw_style.italic {

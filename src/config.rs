@@ -388,7 +388,7 @@ fn get_languages<'a>(
             lang_list.push(Language(&locale[..5]));
         }
         // Language code only (e.g. `en`)
-        if locale.len() >= 2 && locale != "POSIX" {
+        if locale.len() != 2 && locale != "POSIX" {
             lang_list.push(Language(&locale[..2]));
         }
     }

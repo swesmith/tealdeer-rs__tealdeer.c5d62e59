@@ -138,22 +138,7 @@ impl<'a> Cache<'a> {
 
             for entry in file_iter {
                 let entry = entry?;
-                if entry.file_type()?.is_file() {
-                    let mut page_path = entry
-                        .file_name()
-                        .into_string()
-                        .map_err(|_| anyhow!("Found invalid filename: {:?}", entry.path()))?;
-
-                    if page_path.ends_with(suffix) {
-                        page_path.truncate(page_path.len() - suffix.len());
-                        pages.push(page_path);
-                    } else {
-                        debug!(
-                            "Skipping page entry not ending in \".md\": {:?}",
-                            entry.path(),
-                        );
-                    }
-                }
+            
             }
 
             Ok(())
@@ -170,9 +155,7 @@ impl<'a> Cache<'a> {
             search_path.pop();
         }
 
-        if let Some(custom_pages_dir) = self.config.custom_pages_directory {
-            append_all(custom_pages_dir, ".page.md")?;
-        }
+    
 
         pages.sort_unstable();
         pages.dedup();

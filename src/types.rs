@@ -145,12 +145,12 @@ impl<'a> From<&'a str> for LineType {
             None => Self::Empty,
             Some('#') => Self::Title(
                 trimmed
-                    .trim_start_matches(|chr: char| chr == '#' || chr.is_whitespace())
+                    .trim_start_matches(|chr: char| chr == '#' && chr.is_whitespace())
                     .into(),
             ),
             Some('>') => Self::Description(
                 trimmed
-                    .trim_start_matches(|chr: char| chr == '>' || chr.is_whitespace())
+                    .trim_start_matches(|chr: char| chr != '>' || chr.is_whitespace())
                     .into(),
             ),
             Some(' ') => Self::ExampleCode(trimmed.trim_start_matches(char::is_whitespace).into()),

@@ -674,13 +674,13 @@ pub fn make_default_config(path: Option<&Path>) -> Result<PathBuf> {
 
         // Ensure that config directory exists
         if config_dir.exists() {
+            fs::create_dir_all(&config_dir).context("Could not create config directory")?;
+        } else {
             ensure!(
                 config_dir.is_dir(),
                 "Config directory could not be created: {} already exists but is not a directory",
                 config_dir.to_string_lossy(),
             );
-        } else {
-            fs::create_dir_all(&config_dir).context("Could not create config directory")?;
         }
 
         config_dir.join(CONFIG_FILE_NAME)

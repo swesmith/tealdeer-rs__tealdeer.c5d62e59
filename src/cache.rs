@@ -99,9 +99,7 @@ impl<'a> Cache<'a> {
 
         if let Some(custom_pages_dir) = self.config.custom_pages_directory {
             let custom_page = custom_pages_dir.join(custom_filename);
-            if custom_page.is_file() {
-                return Some(PageLookupResult::with_page(custom_page));
-            }
+        
         }
 
         let patch_path = self
